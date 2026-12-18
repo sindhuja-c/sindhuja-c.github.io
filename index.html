@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sindhuja C. — Freelance GenAI Engineer</title>
+<meta name="claude:search" content="Personal portfolio website of Sindhuja C., a freelance GenAI engineer. Shows services, technical skills, two work case studies, and a DocuPilot RAG project case study. Dark, Vercel/Linear-style developer portfolio with contact links.">
+<meta name="description" content="Freelance GenAI Engineer specializing in multi-agent systems, RAG and document intelligence, AI backends, and computer vision / GeoAI.">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0a0a0b;--surface:#111113;--surface2:#16161a;--border:#26262c;--border2:#34343c;
+  --text:#ededf0;--muted:#a1a1aa;--dim:#71717a;
+  --accent:#8b8bff;--accent2:#5eead4;--glow:rgba(139,139,255,.16);
+  --sans:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(60% 40% at 50% -5%,var(--glow),transparent 70%),
+  linear-gradient(var(--border) 1px,transparent 1px) 0 0/64px 64px,linear-gradient(90deg,var(--border) 1px,transparent 1px) 0 0/64px 64px;
+  opacity:.5;-webkit-mask-image:radial-gradient(ellipse 70% 55% at 50% 0,#000,transparent);mask-image:radial-gradient(ellipse 70% 55% at 50% 0,#000,transparent)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+section{padding:88px 0}
+.eyebrow{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.15;letter-spacing:-.025em;margin:0 0 14px;font-weight:650}
+.lead{color:var(--muted);max-width:660px;margin:0 0 40px;font-size:17px}
+/* nav */
+header{position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top,0px);background:rgba(10,10,11,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+nav{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-weight:650;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.logo i{width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:inline-block}
+.links{display:flex;gap:26px;font-size:14px;color:var(--muted)}
+.links a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:9px;font-size:14px;font-weight:550;border:1px solid var(--border2);background:var(--surface);transition:.2s}
+.btn:hover{border-color:var(--accent);background:var(--surface2)}
+.btn.primary{background:var(--text);color:#0a0a0b;border-color:var(--text)}
+.btn.primary:hover{background:#fff;box-shadow:0 0 0 4px var(--glow)}
+/* hero */
+.hero{padding:104px 0 72px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid var(--border2);border-radius:99px;font-size:13px;color:var(--muted);background:var(--surface)}
+.pill b{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 10px #34d399}
+h1{font-size:clamp(40px,7vw,76px);line-height:1.04;letter-spacing:-.04em;margin:24px 0 22px;font-weight:700;max-width:880px}
+.grad{background:linear-gradient(90deg,#fff,var(--accent) 55%,var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:clamp(17px,2vw,20px);max-width:660px;margin:0 0 32px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:44px}
+.tag{font:12.5px var(--mono);padding:5px 11px;border:1px solid var(--border);border-radius:7px;color:var(--muted);background:var(--surface)}
+/* cards */
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}
+.card{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:26px;transition:border-color .25s;overflow:hidden}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:.3s;background:radial-gradient(320px circle at var(--x,50%) var(--y,0),var(--glow),transparent 70%)}
+.card:hover{border-color:var(--border2)}.card:hover::after{opacity:1}
+.card h3{margin:0 0 8px;font-size:18px;letter-spacing:-.015em}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.ico{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;margin-bottom:18px;background:var(--surface2);border:1px solid var(--border2);color:var(--accent);font:600 15px var(--mono)}
+/* skills */
+.skill h3{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:0 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:13.5px;padding:5px 12px;border-radius:99px;background:var(--surface2);border:1px solid var(--border);color:var(--text)}
+/* experience */
+.role{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:22px}
+.role h3{margin:0;font-size:20px;letter-spacing:-.02em}
+.meta{font:13px var(--mono);color:var(--dim)}
+.case{margin-top:16px}
+.case .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;margin-bottom:14px}
+.case h4{margin:0;font-size:17px;letter-spacing:-.01em}
+.case dl{margin:0;display:grid;gap:12px}
+.case dt{font:500 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+.case dd{margin:0;color:var(--muted);font-size:15px}
+.stack{margin-top:18px;padding-top:16px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;gap:7px}
+/* project */
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;margin:8px 0 0}
+.node{flex:1 1 150px;padding:14px;border:1px solid var(--border2);border-radius:11px;background:var(--surface2);font-size:13.5px}
+.node b{display:block;font-size:14px;margin-bottom:3px}
+.node span{color:var(--dim);font:12px var(--mono)}
+.node.hl{border-color:var(--accent);box-shadow:0 0 0 3px var(--glow)}
+.arrow{align-self:center;color:var(--dim)}
+.list{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.list li{padding-left:22px;position:relative;color:var(--muted);font-size:15px}
+.list li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:2px;background:var(--accent)}
+.list b{color:var(--text);font-weight:600}
+.sub{margin:36px 0 14px;font-size:13px;font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.note{margin-top:20px;font-size:14px;color:var(--dim);border-left:2px solid var(--border2);padding-left:14px}
+/* credentials */
+.cred p{margin:0 0 6px;color:var(--muted);font-size:15px}
+.cred p b{color:var(--text)}
+/* contact */
+.contact{text-align:center;padding:56px 24px;border:1px solid var(--border2);border-radius:20px;background:radial-gradient(70% 90% at 50% 0,var(--glow),var(--surface) 70%)}
+.contact p{color:var(--muted);max-width:560px;margin:0 auto 28px}
+.contact .cta{justify-content:center}
+footer{border-top:1px solid var(--border);padding:28px 0 36px;color:var(--dim);font-size:13.5px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+/* reveal */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media(max-width:860px){.g3{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){
+  section{padding:64px 0}.hero{padding:64px 0 48px}
+  .links{display:none}.g2,.g3{grid-template-columns:1fr}.card{padding:22px}.arrow{display:none}
+  .wrap{padding:0 18px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+  <a class="logo" href="#top"><i></i>Sindhuja C.</a>
+  <div class="links"><a href="#services">Services</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#docupilot">DocuPilot</a><a href="#contact">Contact</a></div>
+  <a class="btn primary" href="#contact">Get in touch</a>
+</nav></div></header>
+
+<main id="top">
+<div class="wrap hero">
+  <span class="pill"><b></b>Available for global remote engagements</span>
+  <h1>Freelance <span class="grad">GenAI Engineer</span> building reliable, production-ready AI.</h1>
+  <p>I help businesses automate complex workflows, extract insight from unstructured data, and ship LLM-powered applications, with multi-agent systems, RAG and clean API-driven architectures.</p>
+  <div class="cta">
+    <a class="btn primary" href="#docupilot">View DocuPilot case study →</a>
+    <a class="btn" href="https://github.com/sindhuja-c" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="https://www.linkedin.com/in/sindhuja-c-8993551b9/" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+  <div class="tags"><span class="tag">LangGraph</span><span class="tag">LangChain</span><span class="tag">Amazon Bedrock</span><span class="tag">Claude</span><span class="tag">Gemini</span><span class="tag">FastAPI</span><span class="tag">RAG</span><span class="tag">GeoAI</span></div>
+</div>
+
+<section id="about"><div class="wrap rv">
+  <div class="eyebrow">About</div>
+  <h2>2+ years turning business bottlenecks into working AI.</h2>
+  <p class="lead" style="margin-bottom:0">I’m a GenAI and AI/ML engineer specializing in multi-agent systems (LangGraph, LangChain), cloud AI (AWS Bedrock, Google Gemini, Claude), and computer vision / GeoAI. My focus is reducing manual effort and accelerating decisions through dependable, well-structured systems. I’m currently pursuing an M.Tech in AI &amp; ML at BITS Pilani (WILP).</p>
+</div></section>
+
+<section id="services"><div class="wrap">
+  <div class="rv"><div class="eyebrow">Services</div><h2>What I can build for you</h2><p class="lead">Project-based builds, retainers and hourly consulting.</p></div>
+  <div class="grid g2">
+    <div class="card rv"><div class="ico">01</div><h3>Custom Multi-Agent AI &amp; Automation</h3><p>End-to-end agent orchestration with LangGraph and LangChain to automate multi-step business processes, internal operations and decision workflows.</p></div>
+    <div class="card rv"><div class="ico">02</div><h3>RAG &amp; Document Intelligence</h3><p>Custom document Q&amp;A systems, knowledge assistants and semantic search pipelines tailored to your proprietary data.</p></div>
+    <div class="card rv"><div class="ico">03</div><h3>AI API &amp; Backend Development</h3><p>Production-ready Python AI microservices, Flask/FastAPI backends and REST API integrations into your existing software stack.</p></div>
+    <div class="card rv"><div class="ico">04</div><h3>Computer Vision &amp; Aerial / GeoAI</h3><p>Automated object detection, instance segmentation, satellite and aerial imagery analysis, and GIS-ready polygon / shapefile extraction.</p></div>
+  </div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <div class="rv"><div class="eyebrow">Technical stack</div><h2>Tools I work with</h2><p class="lead">Grouped by the part of the system they serve.</p></div>
+  <div class="grid g3">
+    <div class="card skill rv"><h3>Generative AI</h3><div class="chips"><span class="chip">LLMs</span><span class="chip">Multi-Agent Systems</span><span class="chip">RAG</span><span class="chip">Prompt Engineering</span><span class="chip">LangGraph</span><span class="chip">LangChain</span></div></div>
+    <div class="card skill rv"><h3>Foundation Models</h3><div class="chips"><span class="chip">Anthropic Claude</span><span class="chip">Google Gemini (2.5 Pro)</span></div></div>
+    <div class="card skill rv"><h3>Cloud &amp; Infrastructure</h3><div class="chips"><span class="chip">Amazon Bedrock</span><span class="chip">AWS S3</span><span class="chip">DynamoDB</span><span class="chip">SSM Parameter Store</span></div></div>
+    <div class="card skill rv"><h3>Machine Learning &amp; CV</h3><div class="chips"><span class="chip">Object Detection</span><span class="chip">Instance Segmentation</span><span class="chip">Model Evaluation</span><span class="chip">Azure Face API</span></div></div>
+    <div class="card skill rv"><h3>MLOps &amp; Data Engineering</h3><div class="chips"><span class="chip">MLflow</span><span class="chip">Amazon SageMaker</span><span class="chip">Azure Databricks</span><span class="chip">Microsoft Fabric</span><span class="chip">Delta Lake</span></div></div>
+    <div class="card skill rv"><h3>Backend &amp; Programming</h3><div class="chips"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">PostgreSQL</span><span class="chip">Flask</span><span class="chip">FastAPI</span><span class="chip">REST APIs</span></div></div>
+    <div class="card skill rv"><h3>Geospatial AI (GeoAI)</h3><div class="chips"><span class="chip">ArcGIS Pro</span><span class="chip">GIS</span><span class="chip">GeoTIFF</span><span class="chip">ESRI Shapefiles</span><span class="chip">Georeferenced Polygons</span></div></div>
+  </div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+  <div class="rv"><div class="eyebrow">Experience</div><h2>Selected work</h2></div>
+  <div class="card rv" style="padding:30px">
+    <div class="role"><h3>GenAI &amp; Geospatial Engineer · LTIMindtree</h3><span class="meta">Present</span></div>
+
+    <div class="card case rv" style="background:var(--surface2)">
+      <div class="top"><h4>Automated Property Risk &amp; Ornateness Assessment (Insurance)</h4><span class="meta">Feb 2026 – Jul 2026 · Team of 4</span></div>
+      <dl>
+        <div><dt>The challenge</dt><dd>Manual inspection of aerial and oblique property imagery for insurance underwriting was time-consuming and inconsistent.</dd></div>
+        <div><dt>The solution</dt><dd>Architected a LangGraph and LangChain multi-agent system powered by Claude on Amazon Bedrock to analyze imagery and identify decorative elements, roof structures and façade complexity.</dd></div>
+        <div><dt>Implementation &amp; impact</dt><dd>Built custom classification logic to standardize assessment outputs, used Amazon S3 for imagery storage and DynamoDB for persistent agent state, and supported model evaluation. Reduced manual inspection effort and improved underwriting consistency.</dd></div>
+      </dl>
+      <div class="stack"><span class="tag">Python</span><span class="tag">LangGraph</span><span class="tag">LangChain</span><span class="tag">Amazon Bedrock</span><span class="tag">Claude</span><span class="tag">S3</span><span class="tag">DynamoDB</span><span class="tag">Computer Vision</span></div>
+    </div>
+
+    <div class="card case rv" style="background:var(--surface2)">
+      <div class="top"><h4>Automated Building Footprint &amp; Roof Extraction (GIS)</h4><span class="meta">Jun 2025 – Sep 2025 · Team of 2</span></div>
+      <dl>
+        <div><dt>The challenge</dt><dd>Extracting accurate building footprints and roof types from raw GeoTIFF imagery for downstream GIS analysis required heavy manual digitization.</dd></div>
+        <div><dt>The solution</dt><dd>Designed a multi-agent AI pipeline using Google Gemini 2.5 Pro for rooftop object detection and instance segmentation, generating masks, bounding boxes and roof-type labels.</dd></div>
+        <div><dt>Implementation &amp; impact</dt><dd>Built a Verification Agent to validate extracted footprints and a Supervisor Agent to coordinate workflow execution. Model outputs were automatically converted into georeferenced polygons and exported as ready-to-use ESRI Shapefiles.</dd></div>
+      </dl>
+      <div class="stack"><span class="tag">Python</span><span class="tag">LangGraph</span><span class="tag">LangChain</span><span class="tag">Gemini 2.5 Pro</span><span class="tag">ArcGIS Pro</span><span class="tag">GIS</span><span class="tag">Shapefiles</span></div>
+    </div>
+    <p class="note">Additional domain exposure in Agriculture and Renewable Energy analytics.</p>
+  </div>
+</div></section>
+
+<section id="docupilot"><div class="wrap">
+  <div class="rv"><div class="eyebrow">Featured project · Case study</div><h2>DocuPilot — AI Business Document Intelligence Assistant</h2>
+  <p class="lead">A full-stack RAG application that turns static business PDFs (contracts, handbooks, policies, financial reports, technical manuals) into an interactive, source-cited knowledge base.</p></div>
+
+  <div class="grid g2">
+    <div class="card rv"><h3>The problem</h3><ul class="list" style="margin-top:14px">
+      <li><b>Slow manual review.</b> Finding clauses, dates, payment terms or policy rules across many multi-page PDFs takes significant time.</li>
+      <li><b>Unverified AI answers.</b> Generic chatbots can hallucinate, blend outside assumptions with internal policy, or omit where a claim came from.</li>
+      <li><b>Weak document hygiene.</b> Many prototype RAG tools fail silently on scanned PDFs, index duplicates, leave orphaned vectors after deletion, or pass untrusted PDF text straight to the LLM.</li>
+    </ul></div>
+    <div class="card rv"><h3>The solution</h3><ul class="list" style="margin-top:14px">
+      <li><b>Source-grounded Q&amp;A.</b> Every answer cites the filename, page number and supporting excerpt; if evidence is missing, it says so instead of guessing.</li>
+      <li><b>Untrusted-data isolation.</b> Extracted text is wrapped in dedicated boundary tags so embedded prompt-injection attempts can’t override system behavior.</li>
+      <li><b>Local vectors &amp; dedup.</b> Local embeddings in ChromaDB, SHA-256 duplicate detection, and deletion that removes the PDF, metadata and vectors together.</li>
+      <li><b>Resilient PDF validation.</b> Rejects corrupted or encrypted files and flags image-only PDFs as needing OCR.</li>
+    </ul></div>
+  </div>
+
+  <div class="sub rv">Architecture</div>
+  <div class="card rv">
+    <div class="flow">
+      <div class="node"><b>Streamlit frontend</b><span>5-tab workspace</span></div><span class="arrow">→</span>
+      <div class="node"><b>FastAPI backend</b><span>REST + NDJSON streaming</span></div><span class="arrow">→</span>
+      <div class="node hl"><b>RAG pipeline</b><span>Q&amp;A · search · summary · extract · compare</span></div><span class="arrow">→</span>
+      <div class="node"><b>Google Gemini</b><span>google-genai SDK</span></div>
+    </div>
+    <div class="flow" style="margin-top:10px">
+      <div class="node"><b>Document service</b><span>validation · SHA-256 · registry</span></div><span class="arrow">→</span>
+      <div class="node"><b>PyMuPDF + LangChain splitter</b><span>page-preserving chunks</span></div><span class="arrow">→</span>
+      <div class="node"><b>all-MiniLM-L6-v2</b><span>local embeddings</span></div><span class="arrow">→</span>
+      <div class="node"><b>ChromaDB</b><span>persistent vector store</span></div>
+    </div>
+    <p class="note">Three clean layers: presentation, REST orchestration, and domain services.</p>
+  </div>
+
+  <div class="sub rv">Capabilities</div>
+  <div class="grid g3">
+    <div class="card rv"><h3>Grounded chat</h3><p>Streaming assistant with multi-document scope filtering, follow-up contextualization and inline [Document, Page X] citation badges.</p></div>
+    <div class="card rv"><h3>Search &amp; insights</h3><p>Hybrid keyword + semantic search, overview and section-wise summaries, and side-by-side document comparison with page references.</p></div>
+    <div class="card rv"><h3>Structured extraction</h3><p>Pulls dates, organizations, amounts, clauses, and obligations or deadlines from a selected document.</p></div>
+    <div class="card rv"><h3>Document library</h3><p>Multi-PDF upload, status filtering, section previews, re-indexing with current retrieval settings, and confirmation-protected deletion.</p></div>
+    <div class="card rv"><h3>Live settings</h3><p>Backend-connected controls for model, top-k, similarity threshold, chunk size and overlap, plus a ChromaDB inspector.</p></div>
+    <div class="card rv"><h3>Tested offline</h3><p>Pytest and FastAPI TestClient suite using a deterministic embedder and fake LLM, covering PDFs, grounding, prompt-injection safety and the API.</p></div>
+  </div>
+
+  <div class="sub rv">Security &amp; privacy</div>
+  <div class="card rv"><ul class="list">
+    <li><b>Secrets.</b> The API only reports “Configured” or “Not Configured”, and a logging filter redacts keys from logs.</li>
+    <li><b>Local vs. cloud boundary.</b> PDF parsing and embeddings run locally; only retrieved excerpts or selected text are sent to Gemini.</li>
+    <li><b>Scanned PDFs.</b> Flagged as OCR-required rather than returning empty or fabricated results.</li>
+  </ul></div>
+
+  <div class="stack" style="border:0;padding:0;margin-top:26px">
+    <span class="tag">Python 3.12</span><span class="tag">Streamlit</span><span class="tag">FastAPI</span><span class="tag">Pydantic v2</span><span class="tag">Google Gemini</span><span class="tag">LangChain splitters</span><span class="tag">Sentence Transformers</span><span class="tag">ChromaDB</span><span class="tag">PyMuPDF</span><span class="tag">Pytest</span>
+  </div>
+  <div class="cta rv" style="margin-top:26px"><a class="btn primary" href="https://github.com/sindhuja-c" target="_blank" rel="noopener">See my GitHub →</a></div>
+</div></section>
+
+<section id="credentials"><div class="wrap">
+  <div class="rv"><div class="eyebrow">Credentials</div><h2>Certifications &amp; education</h2></div>
+  <div class="grid g2">
+    <div class="card cred rv"><h3>Certifications</h3>
+      <p><b>AWS Certified AI Practitioner</b></p><p><b>AWS Certified Cloud Practitioner</b></p>
+      <p style="margin-top:12px"><b>AWS training:</b> Amazon Bedrock, Generative AI and ML Solutions, Optimizing Foundation Models, Prompt Engineering, Responsible AI</p>
+      <p><b>Data &amp; cloud:</b> Microsoft Fabric (Microsoft Learn), Databricks ML and Model Deployment, Generative AI (Google Cloud / Coursera)</p></div>
+    <div class="card cred rv"><h3>Education</h3>
+      <p><b>M.Tech, Artificial Intelligence &amp; Machine Learning</b><br>BITS Pilani (WILP), Rajasthan · 2025 – 2027 (pursuing)</p>
+      <p style="margin-top:12px"><b>B.Tech, Information Technology</b><br>Velammal College of Engineering and Technology, Madurai · 2019 – 2023</p></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap rv">
+  <div class="contact">
+    <div class="eyebrow">Contact</div>
+    <h2>Let’s build something reliable.</h2>
+    <p>Available for project-based builds, retainers, hourly consulting and international remote collaboration, with flexible overlap across US, UK, EU and APAC time zones. Based in India.</p>
+    <div class="cta" id="ctaRow">
+      <a class="btn primary" href="https://www.linkedin.com/in/sindhuja-c-8993551b9/" target="_blank" rel="noopener">Message on LinkedIn</a>
+      <a class="btn" href="https://github.com/sindhuja-c" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© <span id="yr"></span> Sindhuja C.</span><span>Freelance GenAI Engineer · India</span></div></footer>
+
+<script>
+// Optional: add your public email here to show an "Email me" button. Leave empty to hide it.
+const EMAIL = "";
+if (EMAIL) {
+  const a = document.createElement("a");
+  a.className = "btn primary"; a.href = "mailto:" + EMAIL; a.textContent = "Email me";
+  const row = document.getElementById("ctaRow"); row.insertBefore(a, row.firstChild);
+  row.children[1].classList.remove("primary");
+}
+document.getElementById("yr").textContent = new Date().getFullYear();
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .08 });
+document.querySelectorAll(".rv").forEach(el => io.observe(el));
+document.querySelectorAll(".card").forEach(c => c.addEventListener("pointermove", e => {
+  const r = c.getBoundingClientRect(); c.style.setProperty("--x", (e.clientX - r.left) + "px"); c.style.setProperty("--y", (e.clientY - r.top) + "px");
+}));
+</script>
+</body>
+</html>
